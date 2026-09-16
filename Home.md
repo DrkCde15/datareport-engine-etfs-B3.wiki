@@ -1,267 +1,59 @@
-<html><head></head><body><h1>DataReport</h1><blockquote><p><strong>Automated Data Quality &amp; Analytics Platform</strong></p></blockquote><p>O <strong>DataReport</strong> é uma ferramenta CLI desenvolvida em Python para automatizar processos de <strong>qualidade, validação e análise exploratória de dados</strong>, transformando arquivos CSV em relatórios PDF profissionais.</p><p>O projeto foi desenvolvido com foco em cenários de <strong>Data Engineering, Data Quality e Data Analytics</strong>, permitindo identificar problemas nos dados antes que eles sejam utilizados em análises, dashboards ou processos de negócio.</p><hr><h2>Sumário</h2><ul><li><p><a href="#vis%C3%A3o-geral">Visão Geral</a></p></li><li><p><a href="#principais-recursos">Principais Recursos</a></p></li><li><p><a href="#stack-tecnol%C3%B3gica">Stack Tecnológica</a></p></li><li><p><a href="#arquitetura">Arquitetura</a></p></li><li><p><a href="#pipeline-de-processamento">Pipeline de Processamento</a></p></li><li><p><a href="#quality-checks">Quality Checks</a></p></li><li><p><a href="#quality-score">Quality Score</a></p></li><li><p><a href="#status-dos-dados">Status dos Dados</a></p></li><li><p><a href="#analytics">Analytics</a></p></li><li><p><a href="#visualiza%C3%A7%C3%B5es">Visualizações</a></p></li><li><p><a href="#relat%C3%B3rio-pdf">Relatório PDF</a></p></li><li><p><a href="#configura%C3%A7%C3%A3o">Configuração</a></p></li><li><p><a href="#cli">CLI</a></p></li><li><p><a href="#instala%C3%A7%C3%A3o">Instalação</a></p></li><li><p><a href="#exemplos">Exemplos</a></p></li><li><p><a href="#estrutura-do-projeto">Estrutura do Projeto</a></p></li><li><p><a href="#testes">Testes</a></p></li><li><p><a href="#desenvolvimento">Desenvolvimento</a></p></li><li><p><a href="#tratamento-de-erros">Tratamento de Erros</a></p></li><li><p><a href="#extensibilidade">Extensibilidade</a></p></li><li><p><a href="#roadmap">Roadmap</a></p></li><li><p><a href="#contribui%C3%A7%C3%A3o">Contribuição</a></p></li><li><p><a href="#licen%C3%A7a">Licença</a></p></li></ul><hr><h1>Visão Geral</h1><p>Em pipelines de dados, problemas de qualidade podem gerar resultados incorretos, indicadores inconsistentes e decisões baseadas em informações inválidas.</p><p>O DataReport foi criado para automatizar uma etapa importante desse processo:</p><pre><code class="language-text">                    DATAREPORT
+# DataReport ETFs B3
 
-CSV
- │
- ▼
-┌──────────────────────┐
-│      INGESTION       │
-│ Leitura + validação  │
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│    QUALITY CHECKS    │
-│ Nulls                │
-│ Duplicates           │
-│ Schema               │
-│ Validity             │
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│       SCORING        │
-│      Score 0–100     │
-└──────────┬───────────┘
-           │
-           ├──────────────────┐
-           ▼                  ▼
-┌──────────────────────┐  ┌──────────────────┐
-│      ANALYTICS       │  │ RECOMMENDATIONS  │
-│ KPIs + Estatísticas  │  │ Problemas + Ações│
-└──────────┬───────────┘  └─────────┬────────┘
-           │                        │
-           └────────────┬───────────┘
-                        ▼
-              ┌────────────────────┐
-              │     PDF REPORT     │
-              │ Quality + Analytics│
-              │ Charts + KPIs      │
-              └────────────────────┘
-</code></pre><p>O objetivo é fornecer uma visão consolidada sobre:</p><ul><li><p>qualidade dos dados;</p></li><li><p>completude;</p></li><li><p>validade;</p></li><li><p>unicidade;</p></li><li><p>consistência;</p></li><li><p>distribuição dos dados;</p></li><li><p>principais KPIs;</p></li><li><p>problemas encontrados;</p></li><li><p>recomendações de melhoria.</p></li></ul><hr><h1>Principais Recursos</h1><h2>Ingestão de dados</h2><ul><li><p>Leitura de arquivos CSV.</p></li><li><p>Detecção de encoding.</p></li><li><p>Validação inicial do arquivo.</p></li><li><p>Verificação de colunas esperadas.</p></li><li><p>Tratamento de arquivos inválidos.</p></li><li><p>Preparação dos dados para análise.</p></li></ul><h2>Data Quality</h2><p>O sistema executa verificações automatizadas para identificar:</p><ul><li><p>valores nulos;</p></li><li><p>registros duplicados;</p></li><li><p>tipos de dados incorretos;</p></li><li><p>valores fora de intervalos esperados;</p></li><li><p>formatos inválidos;</p></li><li><p>emails inválidos;</p></li><li><p>datas inconsistentes;</p></li><li><p>violações do schema.</p></li></ul><h2>Analytics</h2><p>O DataReport também realiza análises sobre o dataset:</p><ul><li><p>estatísticas descritivas;</p></li><li><p>quantidade de registros;</p></li><li><p>quantidade de colunas;</p></li><li><p>valores únicos;</p></li><li><p>distribuição numérica;</p></li><li><p>principais categorias;</p></li><li><p>métricas agregadas;</p></li><li><p>análise temporal.</p></li></ul><h2>Visualizações</h2><p>O sistema gera automaticamente gráficos para facilitar a interpretação dos dados.</p><h2>Relatório PDF</h2><p>Todos os resultados são consolidados em um relatório PDF contendo:</p><ul><li><p>resumo executivo;</p></li><li><p>score de qualidade;</p></li><li><p>problemas encontrados;</p></li><li><p>tabelas;</p></li><li><p>KPIs;</p></li><li><p>gráficos;</p></li><li><p>recomendações.</p></li></ul><hr><h1>Stack Tecnológica</h1>
-Categoria | Tecnologia | Função
--- | -- | --
-🐍 Linguagem | Python 3.10+ | Desenvolvimento principal
-📊 Data Processing | pandas | Manipulação dos dados
-🔢 Computação | NumPy | Operações numéricas
-📈 Visualização | matplotlib | Geração de gráficos
-📊 Visualização | seaborn | Visualizações estatísticas
-📑 PDF | ReportLab | Geração dos relatórios
-⚡ CLI | Click | Interface de linha de comando
-⚙️ Configuração | YAML | Configuração do pipeline
-🧪 Testes | pytest | Testes automatizados
-📊 Coverage | coverage | Cobertura de testes
-📦 Packaging | pyproject.toml | Empacotamento do projeto
+> **Automated ETF Report Generator for B3**
 
-<hr><h1>Tratamento de Erros</h1><p>O DataReport deve evitar falhas silenciosas.</p><p>Exemplos de situações tratadas:</p><h3>Arquivo inexistente</h3><pre><code class="language-text">ERROR: Input file not found:
-data/samples/vendas.csv
-</code></pre><h3>CSV inválido</h3><pre><code class="language-text">ERROR: Unable to parse CSV file.
-</code></pre><h3>Configuração inválida</h3><pre><code class="language-text">ERROR: Invalid configuration:
-missing required field 'dataset.expected_columns'
-</code></pre><h3>Schema incompatível</h3><pre><code class="language-text">ERROR: Dataset schema mismatch.
+O **DataReport** é uma ferramenta CLI desenvolvida em Python para gerar relatórios automatizados de **cotações de ETFs da B3**, seguindo o padrão **ELT** (Extract, Load, Transform) com **Data Lake** persistente.
 
-Expected column:
-valor_total
-
-Column not found in input dataset.
-</code></pre><hr><h1>Extensibilidade</h1><p>Um dos objetivos do projeto é permitir a adição de novos validadores sem modificar o pipeline principal.</p><p>A arquitetura permite adicionar novos Quality Checks.</p><p>Exemplos futuros:</p><pre><code class="language-text">quality/
-├── nulls.py
-├── duplicates.py
-├── schema.py
-├── validity.py
-├── consistency.py
-├── referential_integrity.py
-├── outliers.py
-└── freshness.py
-</code></pre><p>Possíveis validações futuras:</p><ul><li><p>integridade referencial;</p></li><li><p>outliers;</p></li><li><p>data freshness;</p></li><li><p>regras de negócio;</p></li><li><p>distribuição estatística;</p></li><li><p>drift;</p></li><li><p>valores inesperados;</p></li><li><p>validação entre datasets.</p></li></ul><hr><h1>Possíveis Fontes de Dados</h1><p>Embora o MVP utilize CSV, a arquitetura pode evoluir para suportar diferentes fontes.</p><pre><code class="language-text">             ┌── CSV
-             │
-             ├── JSON
-             │
-             ├── Parquet
-             │
-             ├── PostgreSQL
-             │
-             ├── MySQL
-             │
-             └── APIs
-                    │
-                    ▼
-              DataReport
-                    │
-          ┌─────────┴─────────┐
-          ▼                   ▼
-    Data Quality          Analytics
-          │                   │
-          └─────────┬─────────┘
-                    ▼
-                PDF Report
-</code></pre><hr><h1>Roadmap</h1><h2>v0.1 — MVP</h2><ul class="contains-task-list"><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> CLI</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> CSV ingestion</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> Null checks</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> Duplicate checks</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> Schema validation</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> Validity checks</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> Quality Score</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> Analytics</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> Charts</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> PDF generation</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> YAML configuration</p></li><li class="task-list-item"><p><input type="checkbox" checked="checked" disabled="disabled"> Automated tests</p></li></ul><hr><h2>v0.2 — Data Quality</h2><ul class="contains-task-list"><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Mais validadores</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Regras de negócio configuráveis</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Outlier detection</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Data freshness</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Referential integrity</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Melhor sistema de recomendações</p></li></ul><hr><h2>v0.3 — Novas Fontes</h2><ul class="contains-task-list"><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> JSON</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Parquet</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Excel</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> PostgreSQL</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> MySQL</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> APIs REST</p></li></ul><hr><h2>v0.4 — Plataforma</h2><ul class="contains-task-list"><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Execução agendada</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Histórico de relatórios</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Comparação entre execuções</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Quality Score histórico</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Data Quality Dashboard</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Exportação JSON</p></li><li class="task-list-item"><p><input type="checkbox" disabled="disabled"> Exportação HTML</p></li></ul><hr><h2>Futuro</h2><p>Possíveis evoluções:</p><pre><code class="language-text">CLI
- │
- ├── Local
- │
- ├── CI/CD
- │
- ├── Airflow
- │
- ├── dbt
- │
- └── Cloud
-        │
-        ├── Azure
-        ├── AWS
-        └── GCP
-</code></pre><p>O objetivo de longo prazo é transformar o DataReport de uma ferramenta CLI em uma plataforma de <strong>Data Quality &amp; Analytics Automation</strong>.</p><hr><h1>Integração com Data Engineering</h1><p>O DataReport pode funcionar como uma etapa dentro de um pipeline de engenharia de dados.</p><pre><code class="language-text">Source
-  │
-  ▼
-Ingestion
-  │
-  ▼
-Transformation
-  │
-  ▼
-DataReport
-  │
-  ├── Quality Check
-  ├── Quality Score
-  └── Recommendations
-  │
-  ▼
-Data Warehouse
-  │
-  ▼
-BI / Analytics
-</code></pre><p>Uma possível integração futura seria:</p><pre><code class="language-text">Airflow
-   │
-   ▼
-Extract
-   │
-   ▼
-Transform
-   │
-   ▼
-DataReport
-   │
-   ├── PASS ────────► Load
-   │
-   └── FAIL ────────► Alert
-</code></pre><p>Isso permitiria utilizar o DataReport como um <strong>Quality Gate</strong> dentro de pipelines de dados.</p><hr><h1>Integração com CI/CD</h1><p>Outra possibilidade é executar as validações automaticamente durante o processo de desenvolvimento.</p><pre><code class="language-text">Git Push
-   │
-   ▼
-CI Pipeline
-   │
-   ▼
-DataReport
-   │
-   ├── Score &gt;= 80
-   │      │
-   │      ▼
-   │    PASS
-   │
-   └── Score &lt; 50
-          │
-          ▼
-        FAIL
-</code></pre><p>Isso permite impedir que datasets com problemas graves avancem para ambientes de produção.</p><hr><h1>Filosofia do Projeto</h1><p>O DataReport segue alguns princípios:</p><h3>1. Automatizar o que é repetitivo</h3><p>Validações de qualidade não deveriam depender exclusivamente de verificações manuais.</p><h3>2. Detectar problemas cedo</h3><p>Quanto mais cedo um problema é identificado, menor o custo para corrigi-lo.</p><h3>3. Transformar dados de qualidade em métricas</h3><p>Um score facilita o acompanhamento da qualidade ao longo do tempo.</p><h3>4. Produzir resultados compreensíveis</h3><p>O relatório não deve apenas apontar problemas técnicos, mas também explicar o impacto e possíveis ações.</p><h3>5. Ser simples de executar</h3><p>A operação básica deve ser possível com um único comando:</p><pre><code class="language-bash">datareport -i vendas.csv
-</code></pre><hr><h1>Contribuição</h1><p>Contribuições são bem-vindas.</p><h2>1. Fork</h2><p>Faça um fork do projeto.</p><h2>2. Crie uma branch</h2><pre><code class="language-bash">git checkout -b feature/nova-feature
-</code></pre><h2>3. Desenvolva</h2><p>Faça as alterações necessárias.</p><h2>4. Execute os testes</h2><pre><code class="language-bash">pytest tests/ -v
-</code></pre><h2>5. Commit</h2><pre><code class="language-bash">git commit -m "Adiciona nova feature"
-</code></pre><h2>6. Push</h2><pre><code class="language-bash">git push origin feature/nova-feature
-</code></pre><h2>7. Pull Request</h2><p>Abra um Pull Request descrevendo:</p><ul><li><p>o problema;</p></li><li><p>a solução;</p></li><li><p>as alterações realizadas;</p></li><li><p>os testes executados.</p></li></ul><hr><h1>License</h1><p>O DataReport é distribuído sob a licença <strong>MIT</strong>.</p><p>Consulte o arquivo <code>LICENSE</code> para obter os termos completos da licença.</p><hr><h1>Autor</h1><p><strong>Júlio César Santana</strong></p><p>Projeto desenvolvido como parte do portfólio de <strong>Data Engineering, Data Quality e Analytics</strong>.</p><p>GitHub:</p><pre><code class="language-text">https://github.com/DrkCde15
-</code></pre><p>Repositório:</p><pre><code class="language-text">https://github.com/DrkCde15/DataReport
-</code></pre></body></html># DataReport
-
-> **Automated Data Quality & Analytics Platform**
-
-O **DataReport** é uma ferramenta CLI desenvolvida em Python para automatizar processos de **qualidade, validação e análise exploratória de dados**, transformando arquivos CSV em relatórios PDF profissionais.
-
-O projeto foi desenvolvido com foco em cenários de **Data Engineering, Data Quality e Data Analytics**, permitindo identificar problemas nos dados antes que eles sejam utilizados em análises, dashboards ou processos de negócio.
+O projeto foi desenvolvido com foco em **Data Engineering, Data Quality e Data Analytics**, permitindo analisar cotações de ETFs com validação de qualidade, métricas financeiras e relatórios PDF profissionais.
 
 ---
 
 ## Sumário
 
-* [[Visão Geral](https://github.com/DrkCde15/datareport-engine/wiki/_new#vis%C3%A3o-geral)](#visão-geral)
-* [[Principais Recursos](https://github.com/DrkCde15/datareport-engine/wiki/_new#principais-recursos)](#principais-recursos)
-* [[Stack Tecnológica](https://github.com/DrkCde15/datareport-engine/wiki/_new#stack-tecnol%C3%B3gica)](#stack-tecnológica)
-* [[Arquitetura](https://github.com/DrkCde15/datareport-engine/wiki/_new#arquitetura)](#arquitetura)
-* [[Pipeline de Processamento](https://github.com/DrkCde15/datareport-engine/wiki/_new#pipeline-de-processamento)](#pipeline-de-processamento)
-* [[Quality Checks](https://github.com/DrkCde15/datareport-engine/wiki/_new#quality-checks)](#quality-checks)
-* [[Quality Score](https://github.com/DrkCde15/datareport-engine/wiki/_new#quality-score)](#quality-score)
-* [[Status dos Dados](https://github.com/DrkCde15/datareport-engine/wiki/_new#status-dos-dados)](#status-dos-dados)
-* [[Analytics](https://github.com/DrkCde15/datareport-engine/wiki/_new#analytics)](#analytics)
-* [[Visualizações](https://github.com/DrkCde15/datareport-engine/wiki/_new#visualiza%C3%A7%C3%B5es)](#visualizações)
-* [[Relatório PDF](https://github.com/DrkCde15/datareport-engine/wiki/_new#relat%C3%B3rio-pdf)](#relatório-pdf)
-* [[Configuração](https://github.com/DrkCde15/datareport-engine/wiki/_new#configura%C3%A7%C3%A3o)](#configuração)
-* [[CLI](https://github.com/DrkCde15/datareport-engine/wiki/_new#cli)](#cli)
-* [[Instalação](https://github.com/DrkCde15/datareport-engine/wiki/_new#instala%C3%A7%C3%A3o)](#instalação)
-* [[Exemplos](https://github.com/DrkCde15/datareport-engine/wiki/_new#exemplos)](#exemplos)
-* [[Estrutura do Projeto](https://github.com/DrkCde15/datareport-engine/wiki/_new#estrutura-do-projeto)](#estrutura-do-projeto)
-* [[Testes](https://github.com/DrkCde15/datareport-engine/wiki/_new#testes)](#testes)
-* [[Desenvolvimento](https://github.com/DrkCde15/datareport-engine/wiki/_new#desenvolvimento)](#desenvolvimento)
-* [[Tratamento de Erros](https://github.com/DrkCde15/datareport-engine/wiki/_new#tratamento-de-erros)](#tratamento-de-erros)
-* [[Extensibilidade](https://github.com/DrkCde15/datareport-engine/wiki/_new#extensibilidade)](#extensibilidade)
-* [[Roadmap](https://github.com/DrkCde15/datareport-engine/wiki/_new#roadmap)](#roadmap)
-* [[Contribuição](https://github.com/DrkCde15/datareport-engine/wiki/_new#contribui%C3%A7%C3%A3o)](#contribuição)
-* [[Licença](https://github.com/DrkCde15/datareport-engine/wiki/_new#licen%C3%A7a)](#licença)
+* [Visão Geral](#visão-geral)
+* [Principais Recursos](#principais-recursos)
+* [Stack Tecnológica](#stack-tecnológica)
+* [Arquitetura ELT](#arquitetura-elt)
+* [Pipeline de Processamento](#pipeline-de-processamento)
+* [Quality Checks](#quality-checks)
+* [Quality Score](#quality-score)
+* [Analytics](#analytics)
+* [Visualizações](#visualizações)
+* [Relatório PDF](#relatório-pdf)
+* [Data Lake](#data-lake)
+* [Modo Offline](#modo-offline)
+* [CLI](#cli)
+* [Instalação](#instalação)
+* [Estrutura do Projeto](#estrutura-do-projeto)
+* [Testes](#testes)
+* [Roadmap](#roadmap)
+* [Licença](#licença)
 
 ---
 
 # Visão Geral
 
-Em pipelines de dados, problemas de qualidade podem gerar resultados incorretos, indicadores inconsistentes e decisões baseadas em informações inválidas.
+Em pipelines de dados financeiros, a qualidade das cotações é essencial para análises confiáveis.
 
-O DataReport foi criado para automatizar uma etapa importante desse processo:
+O DataReport foi criado para automatizar esse processo:
 
 ```text
                     DATAREPORT
 
-CSV
- │
- ▼
-┌──────────────────────┐
-│      INGESTION       │
-│ Leitura + validação  │
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│    QUALITY CHECKS    │
-│ Nulls                │
-│ Duplicates           │
-│ Schema               │
-│ Validity             │
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│       SCORING        │
-│      Score 0–100     │
-└──────────┬───────────┘
-           │
-           ├──────────────────┐
-           ▼                  ▼
-┌──────────────────────┐  ┌──────────────────┐
-│      ANALYTICS       │  │ RECOMMENDATIONS  │
-│ KPIs + Estatísticas  │  │ Problemas + Ações│
-└──────────┬───────────┘  └─────────┬────────┘
-           │                        │
-           └────────────┬───────────┘
-                        ▼
-              ┌────────────────────┐
-              │     PDF REPORT     │
-              │ Quality + Analytics│
-              │ Charts + KPIs      │
-              └────────────────────┘
+Extract            Load              Transform
+───────────────────────────────────────────────
+API B3 / Static → Data Lake       → Quality Checks
+                  (Parquet files) → Analytics (KPIs)
+                                   → Charts
+                                   → PDF Report
 ```
 
 O objetivo é fornecer uma visão consolidada sobre:
 
 * qualidade dos dados;
-* completude;
-* validade;
-* unicidade;
-* consistência;
-* distribuição dos dados;
-* principais KPIs;
+* cotações atuais dos ETFs;
+* variação e volume negociado;
+* principais KPIs financeiros;
 * problemas encontrados;
 * recomendações de melhoria.
 
@@ -271,12 +63,10 @@ O objetivo é fornecer uma visão consolidada sobre:
 
 ## Ingestão de dados
 
-* Leitura de arquivos CSV.
-* Detecção de encoding.
-* Validação inicial do arquivo.
-* Verificação de colunas esperadas.
-* Tratamento de arquivos inválidos.
-* Preparação dos dados para análise.
+* Busca via API B3 (brapi.dev).
+* Modo offline com dados estáticos.
+* Fallback automático (API → Static).
+* Suporte a JSON e TXT para listas de ETFs.
 
 ## Data Quality
 
@@ -286,37 +76,39 @@ O sistema executa verificações automatizadas para identificar:
 * registros duplicados;
 * tipos de dados incorretos;
 * valores fora de intervalos esperados;
-* formatos inválidos;
-* emails inválidos;
-* datas inconsistentes;
 * violações do schema.
 
 ## Analytics
 
-O DataReport também realiza análises sobre o dataset:
+O DataReport calcula métricas financeiras:
 
-* estatísticas descritivas;
-* quantidade de registros;
-* quantidade de colunas;
-* valores únicos;
-* distribuição numérica;
-* principais categorias;
-* métricas agregadas;
-* análise temporal.
+* preço médio;
+* faixa de preço (min/max);
+* retorno médio;
+* melhor/pior performance;
+* volume total/médio;
+* ETFs em alta/baixa;
+* categoria dominante.
 
 ## Visualizações
 
-O sistema gera automaticamente gráficos para facilitar a interpretação dos dados.
+O sistema gera automaticamente gráficos:
+
+* comparação de preços;
+* ranking de performance;
+* análise de volume;
+* distribuição de preços;
+* top/bottom performers;
+* resumo por categoria.
 
 ## Relatório PDF
 
 Todos os resultados são consolidados em um relatório PDF contendo:
 
-* resumo executivo;
-* score de qualidade;
-* problemas encontrados;
-* tabelas;
-* KPIs;
+* capa com resumo;
+* tabela de cotações;
+* quality score;
+* KPIs financeiros;
 * gráficos;
 * recomendações.
 
@@ -324,100 +116,40 @@ Todos os resultados são consolidados em um relatório PDF contendo:
 
 # Stack Tecnológica
 
-| Categoria          | Tecnologia     | Função                        |
-| ------------------ | -------------- | ----------------------------- |
-| 🐍 Linguagem       | Python 3.10+   | Desenvolvimento principal     |
-| 📊 Data Processing | pandas         | Manipulação dos dados         |
-| 🔢 Computação      | NumPy          | Operações numéricas           |
-| 📈 Visualização    | matplotlib     | Geração de gráficos           |
-| 📊 Visualização    | seaborn        | Visualizações estatísticas    |
-| 📑 PDF             | ReportLab      | Geração dos relatórios        |
-| ⚡ CLI              | Click          | Interface de linha de comando |
-| ⚙️ Configuração    | YAML           | Configuração do pipeline      |
-| 🧪 Testes          | pytest         | Testes automatizados          |
-| 📊 Coverage        | coverage       | Cobertura de testes           |
-| 📦 Packaging       | pyproject.toml | Empacotamento do projeto      |
+| Categoria | Tecnologia | Função |
+|-----------|------------|--------|
+| 🐍 Linguagem | Python 3.10+ | Desenvolvimento principal |
+| 📊 Data Processing | pandas | Manipulação dos dados |
+| 📈 Visualização | matplotlib | Geração de gráficos |
+| 📑 PDF | ReportLab | Geração dos relatórios |
+| ⚡ CLI | Click | Interface de linha de comando |
+| ⚙️ Configuração | YAML | Configuração do pipeline |
+| 🗄️ Data Lake | PyArrow | Armazenamento Parquet |
+| 🧪 Testes | pytest | Testes automatizados |
 
 ---
 
-# Arquitetura
+# Arquitetura ELT
 
-O projeto utiliza uma arquitetura modular para separar responsabilidades.
-
-```mermaid
-flowchart LR
-    A[CSV Input] --> B[Ingestion]
-    B --> C[Quality Engine]
-    C --> D[Scoring Engine]
-    D --> E[Analytics Engine]
-    E --> F[Visualization]
-    F --> G[PDF Reporting]
-
-    C --> H[Quality Results]
-    D --> I[Quality Score]
-    E --> J[KPIs]
-    G --> K[PDF Report]
-```
-
-## Camadas
-
-### Ingestion
-
-Responsável pela entrada dos dados.
+O projeto segue o padrão **ELT** (Extract, Load, Transform):
 
 ```text
-CSV
- ↓
-Encoding Detection
- ↓
-CSV Reader
- ↓
-DataFrame
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│     EXTRACT      │     │      LOAD       │     │    TRANSFORM    │
+├─────────────────┤     ├─────────────────┤     ├─────────────────┤
+│ • API B3        │ ──▶ │ • Parquet files │ ──▶ │ • Quality checks│
+│ • Dados Offline │     │ • Data Lake     │     │ • KPIs          │
+│ • JSON/CSV      │     │ • data/raw/     │     │ • Charts        │
+└─────────────────┘     └─────────────────┘     │ • PDF Report    │
+                                                └─────────────────┘
 ```
 
-### Quality
+## Vantagens do ELT
 
-Executa as validações de qualidade.
-
-```text
-DataFrame
- ↓
-Null Checks
- ↓
-Duplicate Checks
- ↓
-Schema Checks
- ↓
-Validity Checks
- ↓
-Quality Results
-```
-
-### Scoring
-
-Converte os resultados das validações em um score de qualidade.
-
-```text
-Quality Checks
-      ↓
-Dimension Scores
-      ↓
-Weighted Score
-      ↓
-0–100
-```
-
-### Analytics
-
-Executa análises estatísticas e gera KPIs.
-
-### Visualization
-
-Transforma os resultados analíticos em gráficos.
-
-### Reporting
-
-Consolida todos os resultados em um documento PDF.
+* Dados brutos preservados no lake.
+* Re-processamento sem buscar novamente da API.
+* Flexível para novas transformações.
+* Histórico completo de cotações.
 
 ---
 
@@ -425,21 +157,23 @@ Consolida todos os resultados em um documento PDF.
 
 O processamento completo segue seis etapas principais.
 
-## 1. Ingestão
+## 1. Extract
 
-O DataReport recebe um arquivo CSV através da CLI:
+Busca dados via API ou modo offline:
 
 ```bash
-datareport --input vendas.csv
+datareport --top --static
 ```
 
-O arquivo é carregado e convertido em um DataFrame pandas.
+## 2. Load
 
----
+Dados são salvos no Data Lake (Parquet):
 
-## 2. Quality Checks
+```text
+data/raw/etf_quotes/2026/09/16/quotes_143022.parquet
+```
 
-Após a ingestão, o dataset passa pelas validações.
+## 3. Quality Checks
 
 ```text
                     Dataset
@@ -457,11 +191,7 @@ Após a ingestão, o dataset passa pelas validações.
                 Quality Results
 ```
 
----
-
-## 3. Scoring
-
-Cada dimensão recebe uma pontuação.
+## 4. Scoring
 
 ```text
 Completeness ──────── 30%
@@ -470,482 +200,192 @@ Uniqueness ────────── 20%
 Consistency ───────── 20%
 ```
 
-O resultado final varia entre:
+## 5. Analytics
 
-```text
-0 ─────────────────────────────── 100
-│                                  │
-Ruim                              Excelente
-```
+Cálculo de KPIs financeiros e estatísticas.
 
----
+## 6. PDF Report
 
-## 4. Analytics
-
-O sistema calcula:
-
-* número de registros;
-* número de colunas;
-* valores nulos;
-* valores únicos;
-* média;
-* mediana;
-* mínimo;
-* máximo;
-* desvio padrão;
-* distribuições;
-* agregações;
-* métricas temporais.
-
----
-
-## 5. Visualization
-
-Os resultados são convertidos em gráficos.
-
----
-
-## 6. PDF
-
-Finalmente, todas as informações são consolidadas em um relatório.
-
-```text
-Dataset
-   │
-   ├── Quality
-   ├── Score
-   ├── Analytics
-   ├── Charts
-   └── Recommendations
-          │
-          ▼
-       PDF Report
-```
+Geração do relatório final.
 
 ---
 
 # Quality Checks
 
-O DataReport atualmente possui quatro categorias principais de validação.
+O DataReport possui quatro categorias principais de validação.
 
 ## Null Check
 
 Analisa valores ausentes por coluna.
 
-Exemplo:
-
-```text
-email
-├── Total: 1.000
-├── Nulls: 23
-└── Null Rate: 2.3%
-```
-
----
-
 ## Duplicate Check
 
 Identifica registros duplicados.
 
-Exemplo:
-
-```text
-Total Records: 1.000
-Duplicates:       15
-Duplicate Rate:  1.5%
-```
-
----
-
 ## Schema Check
 
-Compara os tipos reais encontrados no dataset com os tipos esperados na configuração.
-
-Exemplo:
-
-```text
-Expected:
-valor_unitario → float
-
-Found:
-valor_unitario → string
-
-Result:
-FAIL
-```
-
----
+Compara tipos reais com tipos esperados.
 
 ## Validity Check
 
-Verifica regras de validade.
-
-Exemplos:
-
-```text
-Email:
-✓ 997 válidos
-✗ 3 inválidos
-```
-
-```text
-Quantidade:
-✓ Valores >= 1
-✗ 4 valores inválidos
-```
-
-```text
-Data:
-✓ Datas válidas
-✗ 2 datas fora do intervalo esperado
-```
+Verifica regras de validade (preços, volumes, etc).
 
 ---
 
 # Quality Score
 
-O Quality Score representa uma avaliação geral da qualidade do dataset.
-
 A pontuação varia entre **0 e 100**.
 
-## Pesos
-
-| Dimensão     | Peso |
-| ------------ | ---: |
-| Completeness |  30% |
-| Validity     |  30% |
-| Uniqueness   |  20% |
-| Consistency  |  20% |
-
-## Fórmula
-
-```text
-Score =
-    Completeness × 0.30
-  + Validity × 0.30
-  + Uniqueness × 0.20
-  + Consistency × 0.20
-```
-
-### Exemplo
-
-Supondo:
-
-```text
-Completeness = 95
-Validity     = 90
-Uniqueness   = 98
-Consistency  = 85
-```
-
-O score seria:
-
-```text
-95 × 0.30 = 28.5
-90 × 0.30 = 27.0
-98 × 0.20 = 19.6
-85 × 0.20 = 17.0
-```
-
-Resultado:
-
-```text
-Quality Score = 92.1
-```
-
----
-
-# Status dos Dados
-
-O score determina o status final do dataset.
-
-|   Score | Status                    | Interpretação                 |
-| ------: | ------------------------- | ----------------------------- |
-|  `≥ 80` | ✅ APROVADO                | Dados considerados confiáveis |
-| `50–79` | ⚠️ APROVADO COM RESSALVAS | Requer revisão                |
-|  `< 50` | ❌ REPROVADO               | Problemas graves de qualidade |
+| Score | Status | Interpretação |
+|------:|--------|---------------|
+| ≥ 80 | ✅ APROVADO | Dados confiáveis |
+| 50–79 | ⚠️ APROVADO COM RESSALVAS | Requer revisão |
+| < 50 | ❌ REPROVADO | Problemas graves |
 
 ---
 
 # Analytics
 
-Além da qualidade, o DataReport fornece uma visão analítica do dataset.
+Métricas financeiras calculadas automaticamente:
 
-## Métricas gerais
-
-Exemplo:
-
-```text
-Dataset: vendas.csv
-
-Rows:              10.000
-Columns:              11
-Memory Usage:      1.42 MB
-Duplicate Rows:       35
-Missing Values:      127
-Quality Score:       91.4
-Status:          APROVADO
-```
-
-## Estatísticas
-
-Para colunas numéricas:
-
-```text
-count
-mean
-std
-min
-25%
-50%
-75%
-max
-```
-
-Para colunas categóricas:
-
-```text
-count
-unique
-top
-frequency
-```
+* **Preço Médio** — Média dos preços atuais
+* **Faixa de Preço** — Min e max dos preços
+* **Retorno Médio** — Média das variações percentuais
+* **Melhor/Pior Performance** — ETFs com maior e menor variação
+* **Volume Total/Médio** — Volume negociado
+* **ETFs em Alta/Baixa** — Contagem de positivos e negativos
+* **Maior Volume** — ETF com maior liquidez
+* **Categoria Dominante** — Tipo predominante
 
 ---
 
 # Visualizações
 
-O relatório pode conter diferentes tipos de gráficos.
+O relatório inclui:
 
-## Distribuição por categoria
-
-Representa a quantidade de registros por categoria.
-
-## Distribuição regional
-
-Mostra a participação de cada região.
-
-## Timeline
-
-Apresenta a evolução das vendas ao longo do tempo.
-
-## Distribuição de preços
-
-Utiliza:
-
-* histograma;
-* boxplot.
-
-## Top 10 produtos
-
-Apresenta os produtos com maior volume de vendas.
+* **Comparação de Preços** — Barras com preços atuais
+* **Ranking de Performance** — Barras horizontais ordenadas por retorno
+* **Análise de Volume** — Top ETFs por volume negociado
+* **Distribuição de Preços** — Histograma dos preços
+* **Top/Bottom Performers** — Painel lado a lado dos destaques
+* **Resumo por Categoria** — Pizza com distribuição por tipo
 
 ---
 
 # Relatório PDF
 
-O PDF é dividido em seções.
+O PDF é dividido em seções:
 
-## 1. Capa
-
-Contém:
-
-* nome do dataset;
-* data de processamento;
-* quantidade de registros;
-* quantidade de colunas;
-* Quality Score;
-* status.
+1. **Capa** — Resumo executivo
+2. **Cotações** — Tabela com todos os ETFs
+3. **Qualidade** — Resultados das validações
+4. **Score** — Quality Score geral
+5. **Analytics** — KPIs e estatísticas
+6. **Gráficos** — Visualizações geradas
+7. **Recomendações** — Insights e ações
 
 ---
 
-## 2. Data Quality
+# Data Lake
 
-Apresenta os resultados das validações:
+O projeto utiliza um **Data Lake** com arquivos Parquet para armazenamento persistente.
 
-* nulls;
-* duplicates;
-* schema;
-* validity.
-
----
-
-## 3. Quality Score
-
-Exibe:
-
-* score geral;
-* score por dimensão;
-* pesos utilizados;
-* status.
-
----
-
-## 4. Analytics
-
-Apresenta:
-
-* KPIs;
-* estatísticas;
-* tabelas;
-* distribuições.
-
----
-
-## 5. Visualizations
-
-Contém os gráficos gerados automaticamente.
-
----
-
-## 6. Recommendations
-
-Apresenta recomendações baseadas nos problemas encontrados.
-
-Exemplo:
+## Estrutura
 
 ```text
-Problema:
-2.3% dos registros possuem email nulo.
+data/
+├── raw/
+│   └── etf_quotes/
+│       └── 2026/
+│           └── 09/
+│               └── 16/
+│                   └── quotes_143022.parquet
+└── processed/
+    └── kpis/
+        └── 2026/
+            └── 09/
+                └── 16/
+                    └── kpis_143022.parquet
+```
 
-Recomendação:
-Revisar o processo de ingestão e implementar uma
-validação obrigatória do campo email na origem.
+## Uso
+
+```python
+from datareport.storage import DataLakeStorage
+
+storage = DataLakeStorage()
+
+# Carregar últimas cotações
+df = storage.load_latest_quotes()
+
+# Histórico de preços
+history = storage.get_price_history("BOVA11", days=30)
 ```
 
 ---
 
-# Configuration
+# Modo Offline
 
-A configuração principal está localizada em:
+O DataReport pode funcionar completamente offline:
 
-```text
-config/config.yaml
+```bash
+# Forçar modo offline
+datareport --top --static
 ```
 
-A configuração permite definir o schema esperado e os critérios de qualidade.
+### Vantagens
 
-## Schema
+* Sem necessidade de API
+* Sem token necessário
+* Dados estáveis para testes
+* Fallback automático
 
-```yaml
-dataset:
-  expected_columns:
-    id:
-      type: integer
-      nullable: false
-      unique: true
+### Dados incluídos (31 ETFs)
 
-    customer_id:
-      type: integer
-      nullable: false
-
-    nome:
-      type: string
-      nullable: false
-
-    email:
-      type: string
-      nullable: false
-      format: email
-
-    produto:
-      type: string
-      nullable: false
-
-    categoria:
-      type: string
-      nullable: false
-
-    quantidade:
-      type: integer
-      nullable: false
-      min: 1
-
-    valor_unitario:
-      type: float
-      nullable: false
-      min: 0
-
-    valor_total:
-      type: float
-      nullable: false
-      min: 0
-
-    data_venda:
-      type: datetime
-      nullable: false
-
-    regiao:
-      type: string
-      nullable: false
-```
-
----
-
-# Quality Configuration
-
-## Scoring
-
-```yaml
-quality:
-  scoring_weights:
-    completeness: 0.30
-    validity: 0.30
-    uniqueness: 0.20
-    consistency: 0.20
-```
-
-## Thresholds
-
-```yaml
-quality:
-  thresholds:
-    null_warning_pct: 1.0
-    null_fail_pct: 5.0
-
-    duplicate_warning_pct: 1.0
-    duplicate_fail_pct: 5.0
-```
-
-## Status Rules
-
-```yaml
-quality:
-  status_rules:
-    approved_min_score: 80
-    conditional_min_score: 50
-```
+| Categoria | ETFs |
+|-----------|------|
+| Renda Variável | BOVA11, BOVV11, IVVB11, SMAL11, PIBB11, XBOV11, BRAX11, BRAZ11 |
+| Criptomoedas | HASH11, BITH11, QETH11, QBTC11, ETHE11, BITC11 |
+| Renda Fixa | LFTS11, LFTB11, LFTI11, IMAB11, IRFM11 |
+| Commodities | GOLD11, SLVR11, OURO11 |
+| Internacional | WRLD11, ACWI11, NASD11, EURP11 |
+| Setoriais | FIND11, ISUS11, ELAS11, FOOD11, TECK11 |
 
 ---
 
 # CLI
 
-O DataReport pode ser executado diretamente pelo terminal.
+## Opções
 
-```text
-datareport [OPTIONS]
-```
+| Flag | Descrição | Default |
+|------|-----------|---------|
+| `--tickers`, `-t` | Lista de tickers separados por vírgula | - |
+| `--list`, `-l` | Arquivo com lista de tickers (JSON ou TXT) | - |
+| `--top` | Usa lista dos top ETFs mais negociados | - |
+| `--output`, `-o` | Diretório de saída | `reports/` |
+| `--config`, `-c` | Arquivo de configuração YAML | `config/config.yaml` |
+| `--static` | Usa dados offline (sem API) | - |
+| `--save` | Salva dados no Data Lake (Parquet) | - |
+| `--lake-path` | Caminho customizado do Data Lake | `data/` |
 
-## Sintaxe
+## Exemplos
 
 ```bash
-datareport \
-  --input <csv> \
-  --output <directory> \
-  [--config <yaml>] \
-  [--format <format>]
+# Top ETFs (offline)
+datareport --top --static
+
+# Top ETFs (tenta API, fallback offline)
+datareport --top
+
+# Salvar no Data Lake
+datareport --top --save
+
+# Tickers específicos
+datareport -t BOVA11,IVVB11,HASH11
+
+# Lista de arquivo
+datareport -l data/etfs_b3.json
 ```
-
----
-
-# CLI Options
-
-| Flag             | Tipo   | Obrigatório | Descrição            |
-| ---------------- | ------ | ----------- | -------------------- |
-| `--input`, `-i`  | Path   | Sim         | CSV de entrada       |
-| `--output`, `-o` | Path   | Não         | Diretório de saída   |
-| `--config`, `-c` | Path   | Não         | Configuração YAML    |
-| `--format`, `-f` | String | Não         | Formato do relatório |
 
 ---
 
@@ -953,59 +393,23 @@ datareport \
 
 ## Requisitos
 
-Antes de instalar o DataReport, certifique-se de possuir:
-
-* Python 3.10 ou superior;
-* pip;
-* Git.
-
-Verifique:
-
-```bash
-python3 --version
-```
-
-```bash
-pip --version
-```
-
----
+* Python 3.10+
+* pip
+* Git
 
 ## Clone
 
 ```bash
 git clone https://github.com/DrkCde15/DataReport.git
-```
-
-Entre no projeto:
-
-```bash
 cd DataReport
 ```
-
----
 
 ## Ambiente Virtual
 
 ```bash
 python3 -m venv .venv
-```
-
-Ative:
-
-### Linux/macOS
-
-```bash
 source .venv/bin/activate
 ```
-
-### Windows
-
-```powershell
-.venv\Scripts\activate
-```
-
----
 
 ## Instalação
 
@@ -1013,55 +417,10 @@ source .venv/bin/activate
 pip install -e .
 ```
 
----
-
-# Desenvolvimento
-
-Para instalar todas as dependências de desenvolvimento:
+## Com Data Lake (opcional)
 
 ```bash
-pip install -e ".[dev]"
-```
-
----
-
-# Exemplos
-
-## Relatório básico
-
-```bash
-datareport -i vendas.csv
-```
-
----
-
-## Definir diretório de saída
-
-```bash
-datareport \
-  -i vendas.csv \
-  -o reports/
-```
-
----
-
-## Utilizar configuração personalizada
-
-```bash
-datareport \
-  -i vendas.csv \
-  -o reports/ \
-  -c config/custom.yaml
-```
-
----
-
-## Verificar somente a qualidade
-
-```bash
-datareport \
-  -i vendas.csv \
-  --format none
+pip install -e ".[storage]"
 ```
 
 ---
@@ -1071,379 +430,144 @@ datareport \
 ```text
 DataReport/
 │
-├── 📄 pyproject.toml
-├── 📄 README.md
-├── 📄 LICENSE
+├── pyproject.toml
+├── README.md
+├── LICENSE
 │
-├── ⚙️ config/
+├── config/
 │   └── config.yaml
 │
-├── 📊 data/
-│   └── samples/
-│       └── vendas.csv
+├── data/
+│   ├── etfs_b3.json
+│   ├── raw/
+│   └── processed/
 │
-├── 📑 reports/
+├── src/datareport/
+│   │
+│   ├── main.py
+│   │
+│   ├── ingestion/
+│   │   ├── b3_fetcher.py
+│   │   └── static_etfs.py
+│   │
+│   ├── storage/
+│   │   └── data_lake.py
+│   │
+│   ├── quality/
+│   │   ├── nulls.py
+│   │   ├── duplicates.py
+│   │   ├── schema.py
+│   │   ├── validity.py
+│   │   └── scoring.py
+│   │
+│   ├── analytics/
+│   │   └── kpis.py
+│   │
+│   ├── visualization/
+│   │   └── charts.py
+│   │
+│   └── reporting/
+│       └── pdf_generator.py
 │
-├── 📦 src/
-│   └── datareport/
-│       │
-│       ├── main.py
-│       │
-│       ├── ingestion/
-│       │   ├── __init__.py
-│       │   └── csv_reader.py
-│       │
-│       ├── quality/
-│       │   ├── __init__.py
-│       │   ├── nulls.py
-│       │   ├── duplicates.py
-│       │   ├── schema.py
-│       │   └── validity.py
-│       │
-│       ├── analytics/
-│       │   ├── __init__.py
-│       │   └── metrics.py
-│       │
-│       ├── visualization/
-│       │   ├── __init__.py
-│       │   └── charts.py
-│       │
-│       └── reporting/
-│           ├── __init__.py
-│           └── pdf.py
+├── scripts/
+│   └── list_etfs_b3.py
 │
-└── 🧪 tests/
-    ├── test_ingestion.py
-    ├── test_quality.py
-    ├── test_validity.py
-    └── test_pdf.py
+└── tests/
+    ├── test_b3_fetcher.py
+    ├── test_static_etfs.py
+    ├── test_data_lake.py
+    ├── test_etf_kpis.py
+    ├── test_etf_charts.py
+    └── test_etf_pdf.py
 ```
 
 ---
 
 # Testes
 
-O projeto utiliza **pytest** para testes automatizados.
-
-## Executar todos os testes
-
 ```bash
+# Executar todos os testes
 pytest tests/ -v
+
+# Executar com coverage
+pytest tests/ --cov=datareport
 ```
 
-## Executar com coverage
-
-```bash
-pytest tests/ \
-  --cov=datareport \
-  --cov-report=term-missing
-```
-
-## Executar um arquivo específico
-
-```bash
-pytest tests/test_quality.py -v
-```
-
----
-
-# Test Coverage
-
-| Arquivo             | Testes | Cobertura                           |
-| ------------------- | -----: | ----------------------------------- |
-| `test_ingestion.py` |      5 | CSV, encoding e erros               |
-| `test_quality.py`   |      8 | Nulls, duplicates, schema e scoring |
-| `test_validity.py`  |      6 | Emails, datas e ranges              |
-| `test_pdf.py`       |      4 | PDF, seções e formatação            |
-
----
-
-# Tratamento de Erros
-
-O DataReport deve evitar falhas silenciosas.
-
-Exemplos de situações tratadas:
-
-### Arquivo inexistente
-
-```text
-ERROR: Input file not found:
-data/samples/vendas.csv
-```
-
-### CSV inválido
-
-```text
-ERROR: Unable to parse CSV file.
-```
-
-### Configuração inválida
-
-```text
-ERROR: Invalid configuration:
-missing required field 'dataset.expected_columns'
-```
-
-### Schema incompatível
-
-```text
-ERROR: Dataset schema mismatch.
-
-Expected column:
-valor_total
-
-Column not found in input dataset.
-```
-
----
-
-# Extensibilidade
-
-Um dos objetivos do projeto é permitir a adição de novos validadores sem modificar o pipeline principal.
-
-A arquitetura permite adicionar novos Quality Checks.
-
-Exemplos futuros:
-
-```text
-quality/
-├── nulls.py
-├── duplicates.py
-├── schema.py
-├── validity.py
-├── consistency.py
-├── referential_integrity.py
-├── outliers.py
-└── freshness.py
-```
-
-Possíveis validações futuras:
-
-* integridade referencial;
-* outliers;
-* data freshness;
-* regras de negócio;
-* distribuição estatística;
-* drift;
-* valores inesperados;
-* validação entre datasets.
-
----
-
-# Possíveis Fontes de Dados
-
-Embora o MVP utilize CSV, a arquitetura pode evoluir para suportar diferentes fontes.
-
-```text
-             ┌── CSV
-             │
-             ├── JSON
-             │
-             ├── Parquet
-             │
-             ├── PostgreSQL
-             │
-             ├── MySQL
-             │
-             └── APIs
-                    │
-                    ▼
-              DataReport
-                    │
-          ┌─────────┴─────────┐
-          ▼                   ▼
-    Data Quality          Analytics
-          │                   │
-          └─────────┬─────────┘
-                    ▼
-                PDF Report
-```
+**142 testes automatizados.**
 
 ---
 
 # Roadmap
 
-## v0.1 — MVP
+## v2.0 — MVP ETFs
 
 * [x] CLI
-* [x] CSV ingestion
-* [x] Null checks
-* [x] Duplicate checks
-* [x] Schema validation
-* [x] Validity checks
-* [x] Quality Score
-* [x] Analytics
+* [x] B3 API integration
+* [x] Modo offline (static data)
+* [x] Quality checks
+* [x] Quality score
+* [x] Analytics (KPIs)
 * [x] Charts
 * [x] PDF generation
 * [x] YAML configuration
 * [x] Automated tests
 
----
+## v2.1 — Data Lake (ELT)
 
-## v0.2 — Data Quality
+* [x] Data Lake com Parquet
+* [x] Persistência de dados
+* [x] Histórico de cotações
+* [x] JSON para listas de ETFs
 
-* [ ] Mais validadores
-* [ ] Regras de negócio configuráveis
-* [ ] Outlier detection
-* [ ] Data freshness
-* [ ] Referential integrity
-* [ ] Melhor sistema de recomendações
+## v2.2 — Análise Técnica
 
----
+* [ ] Médias móveis
+* [ ] RSI
+* [ ] Bollinger Bands
+* [ ] Análise de tendência
 
-## v0.3 — Novas Fontes
+## v3.0 — Dashboard
 
-* [ ] JSON
-* [ ] Parquet
-* [ ] Excel
-* [ ] PostgreSQL
-* [ ] MySQL
-* [ ] APIs REST
+* [ ] Dashboard web interativo
+* [ ] Gráficos interativos
+* [ ] Filtros avançados
 
----
+## v4.0 — Alertas
 
-## v0.4 — Plataforma
+* [ ] Alertas de preço por e-mail
+* [ ] Notificações push
+* [ ] Webhooks
 
-* [ ] Execução agendada
-* [ ] Histórico de relatórios
-* [ ] Comparação entre execuções
-* [ ] Quality Score histórico
-* [ ] Data Quality Dashboard
-* [ ] Exportação JSON
-* [ ] Exportação HTML
+## v5.0 — Backtesting
 
----
-
-## Futuro
-
-Possíveis evoluções:
-
-```text
-CLI
- │
- ├── Local
- │
- ├── CI/CD
- │
- ├── Airflow
- │
- ├── dbt
- │
- └── Cloud
-        │
-        ├── Azure
-        ├── AWS
-        └── GCP
-```
-
-O objetivo de longo prazo é transformar o DataReport de uma ferramenta CLI em uma plataforma de **Data Quality & Analytics Automation**.
-
----
-
-# Integração com Data Engineering
-
-O DataReport pode funcionar como uma etapa dentro de um pipeline de engenharia de dados.
-
-```text
-Source
-  │
-  ▼
-Ingestion
-  │
-  ▼
-Transformation
-  │
-  ▼
-DataReport
-  │
-  ├── Quality Check
-  ├── Quality Score
-  └── Recommendations
-  │
-  ▼
-Data Warehouse
-  │
-  ▼
-BI / Analytics
-```
-
-Uma possível integração futura seria:
-
-```text
-Airflow
-   │
-   ▼
-Extract
-   │
-   ▼
-Transform
-   │
-   ▼
-DataReport
-   │
-   ├── PASS ────────► Load
-   │
-   └── FAIL ────────► Alert
-```
-
-Isso permitiria utilizar o DataReport como um **Quality Gate** dentro de pipelines de dados.
-
----
-
-# Integração com CI/CD
-
-Outra possibilidade é executar as validações automaticamente durante o processo de desenvolvimento.
-
-```text
-Git Push
-   │
-   ▼
-CI Pipeline
-   │
-   ▼
-DataReport
-   │
-   ├── Score >= 80
-   │      │
-   │      ▼
-   │    PASS
-   │
-   └── Score < 50
-          │
-          ▼
-        FAIL
-```
-
-Isso permite impedir que datasets com problemas graves avancem para ambientes de produção.
+* [ ] Backtesting de estratégias
+* [ ] Simulação de portfólio
+* [ ] Métricas de risco
 
 ---
 
 # Filosofia do Projeto
 
-O DataReport segue alguns princípios:
-
 ### 1. Automatizar o que é repetitivo
 
-Validações de qualidade não deveriam depender exclusivamente de verificações manuais.
+Análises de cotações não deveriam depender de verificações manuais.
 
 ### 2. Detectar problemas cedo
 
 Quanto mais cedo um problema é identificado, menor o custo para corrigi-lo.
 
-### 3. Transformar dados de qualidade em métricas
+### 3. Transformar dados em métricas
 
 Um score facilita o acompanhamento da qualidade ao longo do tempo.
 
 ### 4. Produzir resultados compreensíveis
 
-O relatório não deve apenas apontar problemas técnicos, mas também explicar o impacto e possíveis ações.
+O relatório deve explicar o impacto e possíveis ações.
 
 ### 5. Ser simples de executar
 
-A operação básica deve ser possível com um único comando:
-
 ```bash
-datareport -i vendas.csv
+datareport --top --static
 ```
 
 ---
@@ -1452,54 +576,19 @@ datareport -i vendas.csv
 
 Contribuições são bem-vindas.
 
-## 1. Fork
-
-Faça um fork do projeto.
-
-## 2. Crie uma branch
-
-```bash
-git checkout -b feature/nova-feature
-```
-
-## 3. Desenvolva
-
-Faça as alterações necessárias.
-
-## 4. Execute os testes
-
-```bash
-pytest tests/ -v
-```
-
-## 5. Commit
-
-```bash
-git commit -m "Adiciona nova feature"
-```
-
-## 6. Push
-
-```bash
-git push origin feature/nova-feature
-```
-
-## 7. Pull Request
-
-Abra um Pull Request descrevendo:
-
-* o problema;
-* a solução;
-* as alterações realizadas;
-* os testes executados.
+1. Fork
+2. Crie uma branch (`git checkout -b feature/nova-feature`)
+3. Desenvolva
+4. Execute os testes (`pytest tests/ -v`)
+5. Commit (`git commit -m "Adiciona nova feature"`)
+6. Push (`git push origin feature/nova-feature`)
+7. Pull Request
 
 ---
 
 # License
 
 O DataReport é distribuído sob a licença **MIT**.
-
-Consulte o arquivo `LICENSE` para obter os termos completos da licença.
 
 ---
 
@@ -1509,14 +598,6 @@ Consulte o arquivo `LICENSE` para obter os termos completos da licença.
 
 Projeto desenvolvido como parte do portfólio de **Data Engineering, Data Quality e Analytics**.
 
-GitHub:
+GitHub: [https://github.com/DrkCde15](https://github.com/DrkCde15)
 
-```text
-https://github.com/DrkCde15
-```
-
-Repositório:
-
-```text
-https://github.com/DrkCde15/DataReport
-```
+Repositório: https://github.com/DrkCde15/datareport-engine-etfs-B3
